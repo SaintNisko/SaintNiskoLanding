@@ -110,9 +110,9 @@ function App() {
   ];
 
   const podcastLinks = [
-    { name: 'Mave', url: 'https://mave.stream/painfulexp', icon: 'fa-solid fa-podcast', color: '#FF6B35' },
+    { name: 'Mave', url: 'https://mave.stream/painfulexp', icon: 'fa-solid fa-podcast', color: '#3B82F6' },
     { name: 'Яндекс. Музыка', url: 'https://music.yandex.ru/album/27499725', icon: 'fa-solid fa-music', color: '#FFCC00' },
-    { name: 'Звук', url: 'https://zvuk.com/podcast/31403125', icon: 'fa-solid fa-headphones', color: '#8B5CF6' },
+    { name: 'Звук', url: 'https://zvuk.com/podcast/31403125', icon: 'fa-solid fa-headphones', color: '#10B981' },
   ];
 
   return (
