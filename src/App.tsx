@@ -185,7 +185,7 @@ function App() {
                   className="text-lg text-gray-400 hover:text-neon-purple transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
                   aria-label={section === 'streams' ? 'Стримы' : section === 'schedule' ? 'Расписание' : section === 'social' ? 'Соцсети' : 'Подкаст'}
                 >
-                  {section === 'streams' ? '📺' : section === 'schedule' ? '📅' : section === 'social' ? '🌐' : <i className="fa-solid fa-microphone-stand"></i>}
+                  {section === 'streams' ? '📺' : section === 'schedule' ? '📅' : section === 'social' ? '🌐' : <i className="fa-solid fa-microphone"></i>}
                 </a>
               ))}
             </div>
