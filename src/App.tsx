@@ -109,6 +109,12 @@ function App() {
     { name: 'Instagram', url: 'https://www.instagram.com/', icon: 'fa-brands fa-instagram', color: '#E4405F' },
   ];
 
+  const podcastLinks = [
+    { name: 'Mave', url: 'https://mave.stream/painfulexp', icon: 'fa-solid fa-podcast', color: '#3B82F6' },
+    { name: 'Яндекс. Музыка', url: 'https://music.yandex.ru/album/27499725', icon: 'fa-solid fa-music', color: '#FFCC00' },
+    { name: 'Звук', url: 'https://zvuk.com/podcast/31403125', icon: 'fa-solid fa-headphones', color: '#10B981' },
+  ];
+
   return (
     <div className="min-h-screen bg-dark-bg text-white font-sans relative overflow-x-hidden" style={{ minHeight: '100dvh' }}>
       {/* Background effects */}
@@ -150,7 +156,7 @@ function App() {
               <span className="text-sm text-gray-400 hidden sm:block">Saint Nisko</span>
             </div>
             <div className="hidden md:flex items-center space-x-6">
-              {['home', 'streams', 'schedule', 'social', 'bonus'].map((section) => (
+              {['home', 'streams', 'schedule', 'social', 'podcast', 'bonus'].map((section) => (
                 <a
                   key={section}
                   href={`#${section}`}
@@ -162,7 +168,8 @@ function App() {
                   {section === 'home' ? 'Главная' : 
                    section === 'streams' ? 'Стримы' :
                    section === 'schedule' ? 'Расписание' :
-                   section === 'social' ? 'Соцсети' : 'Бонус'}
+                   section === 'social' ? 'Соцсети' :
+                   section === 'podcast' ? 'Подкаст' : 'Бонус'}
                   {activeSection === section && (
                     <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-neon-purple shadow-[0_0_8px_rgba(176,38,255,0.8)]" />
                   )}
@@ -170,15 +177,15 @@ function App() {
               ))}
             </div>
             {/* Mobile menu - right aligned */}
-            <div className="md:hidden flex items-center space-x-4">
-              {['streams', 'schedule', 'social'].map((section) => (
+            <div className="md:hidden flex items-center space-x-4 ml-auto">
+              {['streams', 'schedule', 'social', 'podcast'].map((section) => (
                 <a
                   key={section}
                   href={`#${section}`}
                   className="text-lg text-gray-400 hover:text-neon-purple transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
-                  aria-label={section === 'streams' ? 'Стримы' : section === 'schedule' ? 'Расписание' : 'Соцсети'}
+                  aria-label={section === 'streams' ? 'Стримы' : section === 'schedule' ? 'Расписание' : section === 'social' ? 'Соцсети' : 'Подкаст'}
                 >
-                  {section === 'streams' ? '📺' : section === 'schedule' ? '📅' : '🌐'}
+                  {section === 'streams' ? '📺' : section === 'schedule' ? '📅' : section === 'social' ? '🌐' : <i className="fa-solid fa-microphone"></i>}
                 </a>
               ))}
             </div>
@@ -430,6 +437,43 @@ function App() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Podcast Section - Болезненный Опыт */}
+      <section id="podcast" className="relative py-20 px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-4xl sm:text-5xl font-bold text-center mb-4 neon-text">
+            🎙️ БОЛЕЗНЕННЫЙ ОПЫТ
+          </h2>
+          <p className="text-gray-400 text-center mb-12 text-lg">
+            Здесь говорят о том, что влияет, и о том, на что влияют...
+          </p>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+            {podcastLinks.map((podcast) => (
+              <a
+                key={podcast.name}
+                href={podcast.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex flex-col items-center gap-4 bg-dark-card/60 border border-gray-700/30 rounded-2xl p-8 card-hover transition-all duration-300 backdrop-blur-sm"
+              >
+                <div
+                  className="w-20 h-20 rounded-full flex items-center justify-center text-3xl transition-all duration-300 group-hover:scale-110"
+                  style={{ backgroundColor: podcast.color + '20', boxShadow: `0 0 20px ${podcast.color}40` }}
+                >
+                  <i className={`${podcast.icon}`} style={{ color: podcast.color }} />
+                </div>
+                <div className="text-center">
+                  <h3 className="text-lg font-bold mb-2 text-white group-hover:text-neon-purple transition-colors">
+                    {podcast.name}
+                  </h3>
+                  <p className="text-gray-400 text-sm">Слушать подкаст →</p>
+                </div>
+              </a>
+            ))}
           </div>
         </div>
       </section>
