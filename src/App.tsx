@@ -177,7 +177,7 @@ function App() {
               ))}
             </div>
             {/* Mobile menu - right aligned */}
-            <div className="md:hidden flex items-center space-x-4">
+            <div className="md:hidden flex items-center space-x-4 ml-auto">
               {['streams', 'schedule', 'social', 'podcast'].map((section) => (
                 <a
                   key={section}
