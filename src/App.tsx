@@ -583,25 +583,28 @@ function App() {
             </div>
             
             {/* Footer info - Hidden on mobile for more game space */}
-            <div className="hidden sm:flex px-6 py-3 bg-dark-surface border-t border-neon-purple/30 flex-wrap items-center justify-between gap-2 flex-shrink-0">
-              <div className="flex items-center gap-4 text-xs text-gray-500">
-                <span className="flex items-center gap-1">
+            <div className="hidden sm:flex flex-col px-4 py-3 bg-dark-surface border-t border-neon-purple/30 flex-shrink-0 gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 w-full text-xs text-gray-500">
+                <span className="flex items-center gap-1 whitespace-nowrap">
                   <i className="fa-solid fa-keyboard text-neon-blue" />
-                  Управление - в разделе "Controls Settings"
+                  <span className="hidden md:inline">Управление - в разделе "Controls Settings"</span>
+                  <span className="md:hidden">Управление в Controls Settings</span>
                 </span>
-                <span className="flex items-center gap-1">
+                <span className="flex items-center gap-1 whitespace-nowrap">
                   <i className="fa-solid fa-expand text-neon-pink" />
                   Приятной игры
                 </span>
               </div>
-              <a
-                href="https://www.retrogames.cc/psx-games/ridge-racer.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs text-gray-500 hover:text-neon-purple transition-colors"
-              >
-                Открыть в новой вкладке →
-              </a>
+              <div className="flex justify-end w-full">
+                <a
+                  href="https://www.retrogames.cc/psx-games/ridge-racer.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-gray-500 hover:text-neon-purple transition-colors whitespace-nowrap"
+                >
+                  Открыть в новой вкладке →
+                </a>
+              </div>
             </div>
           </div>
         </div>
